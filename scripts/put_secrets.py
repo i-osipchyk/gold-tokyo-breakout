@@ -5,7 +5,7 @@
 
 Reads CTRADER_ACCOUNT_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Prints names only, never values.
 The cTrader client id/secret and token pair are not ours: they are the account's shared pair in
-/platform/shared/ctrader-*, seeded once and rotated by the platform (~/dev/platform
+/platform/shared/ctrader-*, seeded once and rotated by the platform (~/dev/trading/platform
 docs/conventions.md § Secrets).
 """
 

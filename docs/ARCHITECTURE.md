@@ -204,7 +204,7 @@ not from what the bot believes it sent.
 ### 4.5 reconcile — local
 
 Script in this repo, run on the developer machine with access to the Hermes repo (`HERMES_DIR`,
-default `../hermes`). Pulls records (`aws s3 sync`), runs the Hermes static variant over the same
+default `../../hermes`). Pulls records (`aws s3 sync`), runs the Hermes static variant over the same
 dates (with warm-up before the window, and starting equity = the account's), and prints a
 three-layer report:
 
@@ -222,7 +222,7 @@ Daily during demo, weekly in live. Hermes stays in Hermes; nothing of it runs in
 
 | Piece | Choice |
 |---|---|
-| IaC | Terraform (`infra/`), on the `~/dev/platform` modules (`lambda-app`, `data-bucket`); deployed only by GitHub Actions |
+| IaC | Terraform (`infra/`), on the `~/dev/trading/platform` modules (`lambda-app`, `data-bucket`); deployed only by GitHub Actions |
 | Compute | AWS Lambda, **container image** (Docker, **arm64**), Python 3.12, timeout ~6 min, one image with one handler per run |
 | Registry | ECR repo `gtb` (shared by both envs, tagged with the commit); Terraform points the functions at the image digest |
 | Schedules | EventBridge Scheduler, cron in UTC (minute granularity — second offsets are slept inside the handler) |
@@ -349,7 +349,7 @@ Dockerfile            arm64 Lambda image
 ```
 
 The Hermes static variant lives in the Hermes repo:
-`../hermes/strategies/misc/gold_tokyo_breakout_v2_static.py`.
+`../../hermes/strategies/misc/gold_tokyo_breakout_v2_static.py`.
 
 ---
 
