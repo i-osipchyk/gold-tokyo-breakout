@@ -22,7 +22,7 @@ Pepperstone's holiday notices.
 
 ---
 
-## Phase 1 — Hermes static variant (in `../hermes`)
+## Phase 1 — Hermes static variant (in `../../hermes`)
 
 Follow Hermes' own `CLAUDE.md` (use `.venv/bin/hermes`, always pass `--note`, consult
 `hermes runs` first, `pytest` + `ruff` gates).
@@ -78,7 +78,7 @@ Red-green against Hermes fixtures. No I/O in `gtb.core`.
 *Done 2026-10-11.* `tests/test_replay.py` matches all 2,218 day plans (gate, reason, range, median
 exact; ATR within 1.6e-8 relative with a 90-day 1h window; levels within half a tick; lots exact);
 `tests/test_plan_day.py` covers early close, min-size skip (no orders) and a missing 08:55 bar.
-Fixture `tests/fixtures/bars.csv.gz` (3.3 MB) from `../hermes/research/tokyo/static_export.py`.
+Fixture `tests/fixtures/bars.csv.gz` (3.3 MB) from `../../hermes/research/tokyo/static_export.py`.
 
 ---
 
@@ -162,7 +162,7 @@ five handlers, finds the calendar, and the Lambda emulator resolves a handler fr
 command. Fixed on the way: a morning run started after 09:05 (e.g. a Lambda retry) now records
 `cutoff_missed` instead of placing. `data/early_close.yaml` `future` is still empty.
 
-*Moved onto the platform 2026-10-13* (`~/dev/platform` v0.1.2, its `docs/adoption.md` § gtb).
+*Moved onto the platform 2026-10-13* (`~/dev/trading/platform` v0.1.2, its `docs/adoption.md` § gtb).
 *Shared cTrader tokens 2026-10-13:* runs read `/platform/shared/ctrader-{client-id,client-secret,
 access-token}` on every invocation; the heartbeat's own refresh, `broker/tokens.py`, `ssm_write`
 and the `/gtb/<env>/ctrader_{client_id,client_secret,access_token,refresh_token,

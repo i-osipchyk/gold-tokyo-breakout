@@ -7,7 +7,7 @@ Phase 1; append to it, don't rewrite it.
 
 | | |
 |---|---|
-| Strategy | `../hermes/strategies/misc/gold_tokyo_breakout_v2_static.py` |
+| Strategy | `../../hermes/strategies/misc/gold_tokyo_breakout_v2_static.py` |
 | Hermes ledger key | **`92974ddaae48e824`** (`hermes show 92974dda`) |
 | Configuration | XAUUSD 5m bid, 2018-01-01 → 2026-08-06, $100k, 1% risk, width 1.0, stop 1.0 ATR, full costs (spec §3) |
 | Rules frozen | **2026-10-11** — the **edge clock starts here** |
@@ -16,7 +16,7 @@ Phase 1; append to it, don't rewrite it.
 ## Acceptance (ARCHITECTURE §9.1) — ACCEPTED
 
 Compared with the spec's run `2fe13c7c79f3ee20`, thresholds fixed before the run
-(`../hermes/research/tokyo/static_acceptance.py 92974ddaae48e824`):
+(`../../hermes/research/tokyo/static_acceptance.py 92974ddaae48e824`):
 
 | Criterion | Variant | Reference | Threshold | |
 |---|---|---|---|---|
@@ -51,4 +51,4 @@ R = net P&L ÷ (risk % × equity at entry).
 
 `tests/fixtures/static_day_plans.csv` (2,218 weekday plans: 1,070 trade, 1,133 narrow_range,
 15 short_history) and `tests/fixtures/static_trades.csv` (1,126 trades), exported by
-`../hermes/research/tokyo/static_export.py` from the same configuration.
+`../../hermes/research/tokyo/static_export.py` from the same configuration.

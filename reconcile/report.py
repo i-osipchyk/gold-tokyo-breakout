@@ -2,7 +2,7 @@
 
     uv run python -m reconcile.report --env dev               # records from S3 (aws s3 sync)
     uv run python -m reconcile.report --env dev --local       # records from ./local (run_local)
-        [--end YYYY-MM-DD] [--hermes-dir ../hermes]
+        [--end YYYY-MM-DD] [--hermes-dir ../../hermes]
 
 Pulls the DayRecords, replays the Hermes static variant from before the first record (range-history
 warm-up; Hermes adds the ATR lead-in) to --end with the account's equity, then compares.
@@ -128,7 +128,7 @@ def main() -> None:
     parser.add_argument("--local", action="store_true", help="records from ./local (run_local)")
     parser.add_argument("--end", type=date.fromisoformat)
     parser.add_argument("--hermes-dir", type=Path,
-                        default=Path(os.environ.get("HERMES_DIR", ROOT.parent / "hermes")))
+                        default=Path(os.environ.get("HERMES_DIR", ROOT.parents[1] / "hermes")))
     args = parser.parse_args()
     dotenv.load_dotenv(ROOT / ".env")             # AWS_REGION, if not exported
 

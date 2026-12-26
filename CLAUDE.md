@@ -3,6 +3,10 @@
 Forward test of the gold Tokyo-range breakout: an automated bot on Pepperstone cTrader (demo,
 then live), running as AWS Lambdas, judged against a Hermes backtest replay.
 
+Platform rules (gtb's deliberate deviations are listed further down):
+
+@~/dev/trading/platform/docs/project-rules.md
+
 Read these before writing code:
 
 | File | What it is |
@@ -27,7 +31,7 @@ Read these before writing code:
 - **Record broker facts.** Execution data in a DayRecord comes from the deal history and tick
   data, not from what the bot sent.
 - **Hermes is the judge, not a dependency.** Nothing from Hermes is imported by the bot or shipped
-  in the image. Hermes lives at `../hermes`; work there under its own `CLAUDE.md` (its venv, its
+  in the image. Hermes lives at `../../hermes`; work there under its own `CLAUDE.md` (its venv, its
   CLI, `--note` on every run).
 
 ## Safety
@@ -54,7 +58,7 @@ uv run python scripts/put_secrets.py --env <dev|prod>   # .env -> SSM /gtb/<env>
 uv run python -m gtb.schedules > infra/early_close.auto.tfvars.json   # after editing the calendar
 ```
 
-Infra and deployment follow `~/dev/platform` (`lambda-app` / `data-bucket` modules, GitHub
+Infra and deployment follow `~/dev/trading/platform` (`lambda-app` / `data-bucket` modules, GitHub
 Actions deploy). Deliberate deviations:
 - **Environments are `dev` and `prod`, one per branch**, not the platform's `demo` / `live` with
   promotion: a push to `dev` deploys dev (cTrader **demo** account, 1% risk); a push to `main`
